@@ -1,62 +1,26 @@
-# Discourse custom emoji icons
+# Discourse custom emoji
 
-A deduplicated collection of image assets arranged into upload-ready groups for [`dsc`](https://github.com/pacharanero/dsc). This repository was consolidated from two copies of the same Git history on 27 July 2026; every retained asset has a unique content hash and filename stem.
+Use [`standard-emoji-upload/`](standard-emoji-upload/) for the shared pack: GitHub, Discourse and 242 Font Awesome icons from Discourse's default interface set. No forum-specific artwork is included.
 
-## Upload-ready groups
-
-`dsc` uploads image files in the specified directory but does not recurse into child directories. Pass one leaf directory at a time.
-
-| Directory | Files | Intended use |
-| --- | ---: | --- |
-| `upload-ready/discourse-ui/` | 76 | Generic navigation, editing, status, and interaction symbols |
-| `upload-ready/general/` | 4 | General-purpose visual reactions |
-| `upload-ready/healthcare-accessibility/` | 6 | Healthcare and accessibility symbols |
-| `upload-ready/linux-tech/` | 37 | Operating systems, programming, and open-source technology |
-| `upload-ready/places/` | 6 | Flags and regional symbols |
-| `upload-ready/service-providers/` | 21 | Hosting, cloud, productivity, email, and platform brands |
-| `upload-ready/socials/` | 10 | Social and messaging services |
-| `upload-ready/organisations/govuk/` | 2 | GOV.UK crown variants |
-| `upload-ready/organisations/igkt/` | 1 | International Guild of Knot Tyers |
-| `upload-ready/organisations/nhs/` | 1 | NHS |
-| `upload-ready/organisations/pmpc/` | 1 | Public Money Public Code |
-| `upload-ready/organisations/rcpch/` | 6 | RCPCH and RCPCH Incubator variants |
-| `upload-ready/organisations/restorative-just-culture/` | 1 | Restorative Just Culture Community of Practice |
-| `upload-ready/organisations/rhyl-fold-farm/` | 2 | Rhyl Fold Farm variants |
-
-Do not pass `upload-ready/organisations/` itself because its assets are in child directories.
-
-## Using `dsc`
-
-Review the selected leaf directory and the forum's existing custom emoji, then apply:
+From the `discourse-custom-emoji-icons` repository root (the `emoji/` folder in the hosting workspace), run:
 
 ```console
 dsc emoji list <forum>
-dsc emoji push <forum> ./upload-ready/socials
+dsc emoji push <forum> ./standard-emoji-upload
 ```
 
-`emoji add` is an alias for `emoji push`. The filename stem becomes the Discourse emoji name. Stems are globally unique across `upload-ready/`, so several groups can be installed on one forum without this repository creating name collisions. Existing remote emoji may still use the same names, so inspect the current forum state first.
+`dsc` needs a forum name and only uploads image files directly in the folder you pass. It skips existing custom emoji with the same name instead of replacing them. Check the existing list first, especially `github` and `discourse`, and verify a few icons in a post after upload. `dsc` 0.24.0 does not support a dry-run for emoji pushes. Try the first full upload on a demo or test forum before using it on production forums.
 
-As of `dsc` 0.10.30, `emoji push --dry-run` refuses safely because a complete upload plan has not yet been implemented. Recheck the installed command's help and behaviour in later versions rather than assuming this limitation still applies.
+In posts, write instructions such as `Open the topic menu :ui-ellipsis-vertical: and select **Edit**.` Keep the button name in text so the instruction still makes sense without the icon. Other examples: `:ui-bars:`, `:ui-reply:`, `:ui-gear:`, `:ui-far-bookmark:`, `:github:` and `:discourse:`. The `ui-` prefix protects built-ins such as `:heart:`; `:ui-heart:` is the interface glyph, not a replacement for the Like reaction. `far-` distinguishes Font Awesome's regular icons from the corresponding solid ones.
 
-Credentials remain in the normal `dsc.toml` configuration. Do not add API keys or per-forum environment files to this asset repository.
+## Outside the standard pack
 
-## Font Awesome Free
+- [`needs-review/`](needs-review/) contains the previous generic artwork, legacy interface icons, specialist sets, flags, service brands and social logos. Review the individual files and their terms before using them on a forum. Do not bulk-upload this directory or its groups as a cross-forum default.
+- [`upload-ready/organisations/`](upload-ready/organisations/) is the existing organisation-specific collection. Despite its parent directory's historical name, these are not part of the standard upload; only use files explicitly approved for the destination forum.
+- [`fontawesome-free-6.7.2-web/`](fontawesome-free-6.7.2-web/) is an older upstream distribution kept as reference. Do not bulk-upload it; different styles reuse names and unprefixed stems can shadow built-in emoji.
 
-`fontawesome-free-6.7.2-web/` is one complete, extracted upstream Font Awesome Free distribution. It remains outside `upload-ready/` because it is a large vendor collection rather than a curated forum set.
+## Source and attribution
 
-Individual style directories are directly uploadable, for example:
+The standard pack uses [Font Awesome Free 7.3.1](https://fontawesome.com/license/free) as shipped in [Discourse at `5eb2603b3863`](https://github.com/discourse/discourse/tree/5eb2603b38634e60dca145e03d8ffaf7a74d5276/vendor/assets/svg-icons/fontawesome). It includes the solid and regular glyphs named in [Discourse's default `SVG_ICONS` list](https://github.com/discourse/discourse/blob/5eb2603b38634e60dca145e03d8ffaf7a74d5276/lib/svg_sprite.rb) and only two brand glyphs (`fab-github` and `fab-discourse`). It does not try to cover icons supplied by optional plugins, themes or Discourse-authored non-Font Awesome sprites.
 
-```console
-dsc emoji push <forum> ./fontawesome-free-6.7.2-web/svgs/solid
-```
-
-Regular, solid, and brand sets can contain identical filename stems. Select the style you want rather than uploading every style directory indiscriminately. Retain the upstream `LICENSE.txt` and observe Font Awesome's licensing and attribution requirements.
-
-## Asset provenance and use
-
-- Organisation logos are grouped separately because they are generally appropriate only for the organisation that owns them.
-- Service and social-media marks may be subject to brand-usage rules even when the files are technically reusable.
-- Historical brands are retained when they are unique, but their presence does not imply that they are current.
-- Two unusable files were deliberately excluded during consolidation: a transparent SVG with a broken viewport and a supposed transparent Yorkshire rose containing an opaque checkerboard. Two copied Font Awesome files were replaced by the equivalent assets in the complete Free distribution.
-
-The obsolete Python uploader was intentionally removed in the repository's existing history because it created orphan Discourse uploads rather than Custom Emoji records. Use `dsc emoji push` instead.
+Each icon was extracted into a standalone SVG. The original path and view box are unchanged; the image has a square canvas and a neutral fill for light and dark backgrounds. The SVGs retain the original attribution to Fonticons, Inc. under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The brand marks identify those services and are subject to their respective trademark rules. Keep this attribution with the source pack and include it in the forum's credits when distributing the icons.

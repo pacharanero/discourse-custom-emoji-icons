@@ -16,7 +16,7 @@ In posts, write instructions such as `Open the topic menu :ui-ellipsis-vertical:
 ## Outside the standard pack
 
 - [`needs-review/`](needs-review/) contains the previous generic artwork, legacy interface icons, specialist sets, flags, service brands and social logos. Review the individual files and their terms before using them on a forum. Do not bulk-upload this directory or its groups as a cross-forum default.
-- [`upload-ready/organisations/`](upload-ready/organisations/) is the existing organisation-specific collection. Despite its parent directory's historical name, these are not part of the standard upload; only use files explicitly approved for the destination forum.
+- [`organisations/`](organisations/) holds organisation-specific logos outside the standard pack. Only upload individual files explicitly approved for the destination forum.
 - [`fontawesome-free-6.7.2-web/`](fontawesome-free-6.7.2-web/) is an older upstream distribution kept as reference. Do not bulk-upload it; different styles reuse names and unprefixed stems can shadow built-in emoji.
 
 ## Source and attribution
